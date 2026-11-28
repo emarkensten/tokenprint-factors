@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Checks factors/v1/factors.json the way the app does (EmissionFactors.validate), and,
+"""Checks v1/factors.json the way the app does (EmissionFactors.validate), and,
 given the live file, that changed numbers come with a higher version.
 
-    scripts/check-factors.py factors/v1/factors.json [live.json]
+    python3 check-factors.py v1/factors.json [live.json]
 """
 import json, re, sys, datetime
 

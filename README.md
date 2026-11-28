@@ -1,11 +1,13 @@
-# Tokenprint factors
+# Tokenprint-faktorer
 
-Public emission factors for [Tokenprint](https://github.com/emarkensten/tokenprint), the macOS menu bar app that estimates the energy and climate footprint of Claude use.
+Klimatfaktorerna som appen [Tokenprint](https://emarkensten.github.io/tokenprint-factors/) räknar med: energi per token, PUE, elnät och källor. Appen hämtar `v1/factors.json` härifrån högst en gång per dygn, kontrollerar den och räknar om hela sin historik. Bara siffror, aldrig kod.
 
-The app ships with a built-in copy and checks `https://emarkensten.github.io/tokenprint-factors/v1/factors.json` once a day. It only adopts a file that passes its checks and has a higher `version` than the one it already has.
+Sidan med siffrorna och källorna: https://emarkensten.github.io/tokenprint-factors/
 
-- `factors/v1/factors.json`: the factors (schema 1)
-- `factors/index.html`: a page that shows them
-- `scripts/check-factors.py`: the same checks as the app; the publish workflow runs them before every deploy, and changed numbers must come with a higher version.
+## Uppdatera
 
-Edit `factors/v1/factors.json` on `main`, raise `version`, and the workflow publishes it to GitHub Pages.
+1. Ändra `v1/factors.json`: höj `version` med 1, sätt `published` till dagens datum (`yyyy-MM-dd`) och skriv en rad i `note` om vad som ändrats och varför.
+2. Öppna en PR. `check-factors.py` kör samma kontroller som appen (låg ≤ medel ≤ hög, rimliga gränser, https-källor) och stoppar ändrade siffror utan högre `version`.
+3. Slå ihop till `main`. Arbetsflödet publicerar på GitHub Pages, och inom ett dygn räknar alla appar med de nya siffrorna.
+
+En lägre version tar appen aldrig emot. För att ta tillbaka en ändring: publicera de gamla siffrorna med en högre version. Byter ett fält namn eller betydelse läggs den nya formen i `v2/` bredvid `v1/`.

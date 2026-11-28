@@ -1,11 +1,11 @@
-# Publishes factors/ (v1/factors.json and the page that shows it) to GitHub Pages, where the
-# app looks for newer emission factors once a day. Only that folder is published.
+# Publishes index.html and v1/ to GitHub Pages, where Tokenprint looks for newer emission
+# factors once a day. Pull requests only run the check.
 name: Publish factors
 
 on:
   push:
     branches: [main]
-    paths: ["factors/**", "scripts/check-factors.py", ".github/workflows/factors.yml"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -30,11 +30,17 @@ jobs:
       - name: Check factors.json
         run: |
           curl -fsS https://emarkensten.github.io/tokenprint-factors/v1/factors.json -o /tmp/live.json || echo '{}' > /tmp/live.json
-          python3 scripts/check-factors.py factors/v1/factors.json /tmp/live.json
+          python3 check-factors.py v1/factors.json /tmp/live.json
+      - name: Collect the site
+        if: github.event_name != 'pull_request'
+        run: mkdir _site && cp -r index.html v1 _site/
       # Pages must be on, with "GitHub Actions" as source (Settings → Pages).
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
-          path: factors
+          path: _site
       - id: deploy
+        if: github.event_name != 'pull_request'
         uses: actions/deploy-pages@v4
