@@ -1,0 +1,66 @@
+{
+  "energy" : {
+    "cacheReadShare" : {
+      "high" : 0.025,
+      "low" : 0.01,
+      "mid" : 0.015
+    },
+    "cacheWriteMultiplier" : 1.25,
+    "inputShare" : {
+      "high" : 0.25,
+      "low" : 0.15,
+      "mid" : 0.2
+    },
+    "outputWhPer1k" : {
+      "large" : {
+        "high" : 4,
+        "low" : 0.6,
+        "mid" : 2
+      },
+      "medium" : {
+        "high" : 2,
+        "low" : 0.3,
+        "mid" : 1
+      },
+      "small" : {
+        "high" : 0.6,
+        "low" : 0.1,
+        "mid" : 0.3
+      }
+    }
+  },
+  "grid" : {
+    "fossilHeavy" : 550,
+    "renewableMatched" : 50,
+    "sweden" : 40,
+    "usDataCenter" : 350
+  },
+  "otherSpread" : 2,
+  "otherSpreadDefaultK" : 3,
+  "published" : "2026-11-15",
+  "pue" : 1.2,
+  "schema" : 1,
+  "sources" : [
+    {
+      "title" : "Epoch AI: How much energy does ChatGPT use?",
+      "url" : "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use"
+    },
+    {
+      "title" : "Google: energi per Gemini-prompt (2025)",
+      "url" : "https://www.sustainabilitybynumbers.com/p/ai-footprint-august-2025"
+    },
+    {
+      "title" : "Oviedo m.fl. (2025), arXiv:2509.20241",
+      "url" : "https://arxiv.org/abs/2509.20241"
+    },
+    {
+      "title" : "EcoLogits",
+      "url" : "https://github.com/genai-impact/ecologits"
+    },
+    {
+      "title" : "Anthropic: priser per tokentyp",
+      "url" : "https://platform.claude.com/docs/en/about-claude/pricing"
+    }
+  ],
+  "version" : 1
+}
