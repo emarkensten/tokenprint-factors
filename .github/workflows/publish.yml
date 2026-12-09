@@ -18,11 +18,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  # Runs on pull requests too. It has no environment, because the github-pages
+  # environment only allows main and would reject a pull request before any step ran.
+  check:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       # The same checks as the app (EmissionFactors.validate), so a file every app would
@@ -31,16 +30,22 @@ jobs:
         run: |
           curl -fsS https://emarkensten.github.io/tokenprint-factors/v1/factors.json -o /tmp/live.json || echo '{}' > /tmp/live.json
           python3 check-factors.py v1/factors.json /tmp/live.json
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
       - name: Collect the site
-        if: github.event_name != 'pull_request'
         run: mkdir _site && cp -r index.html v1 _site/
       # Pages must be on, with "GitHub Actions" as source (Settings → Pages).
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
         with:
           path: _site
       - id: deploy
-        if: github.event_name != 'pull_request'
         uses: actions/deploy-pages@v4

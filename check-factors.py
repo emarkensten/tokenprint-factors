@@ -36,6 +36,7 @@ def check(f):
     for k in ("usDataCenter", "renewableMatched", "fossilHeavy", "sweden"): num(f["grid"][k], f"grid.{k}", 0, 2000)
     num(f["otherSpread"], "otherSpread", 1, 10)
     num(f["otherSpreadDefaultK"], "otherSpreadDefaultK", 1, 10)
+    if "waterLitersPerKWh" in f: num(f["waterLitersPerKWh"], "waterLitersPerKWh", 0, 20)
     if len(f["sources"]) > 50: fail("too many sources")
     for s in f["sources"]:
         if len(s["title"]) > 200 or not s["url"].startswith("https://"): fail(f"source {s.get('title')!r}")
