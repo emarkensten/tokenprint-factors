@@ -77,7 +77,8 @@
     for (const [key, name] of [["usDataCenter", "Amerikanskt datacenter (standard)"], ["renewableMatched", "Förnybart-matchat"], ["fossilHeavy", "Fossiltungt elnät"], ["sweden", "Svensk el"]]) {
       grid.appendChild(row([name, fmt(f.grid[key])]));
     }
-    document.getElementById("pue").textContent = `PUE (datacentrets överhead för kylning med mera): ${fmt(f.pue)}.`;
+    document.getElementById("pue").textContent = `PUE (datacentrets överhead för kylning med mera): ${fmt(f.pue)}.` +
+      (f.waterLitersPerKWh ? ` Vatten: ${fmt(f.waterLitersPerKWh)} liter per kWh, för kylningen i datacentret och för att producera elen.` : "");
 
     const list = document.getElementById("sources");
     for (const s of f.sources) {
